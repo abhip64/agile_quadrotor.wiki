@@ -1,4 +1,7 @@
-ROS installation is done by following the steps given in http://wiki.ros.org/kinetic/Installation/Ubuntu. I have provided here the steps that I have followed. It would be best practice to follow the latest steps that are given in the ROS wiki as the security key can get updated. When using the steps given in ROS wiki make sure to install the **Desktop-Full Install** option.
+ROS installation is done by following the steps given in http://wiki.ros.org/kinetic/Installation/Ubuntu.
+I have chosen ROS Kinetic for installation and the same is given in the steps below as it is the recommended version for Ubuntu 16.04.
+If you have a different version of Ubuntu please check the recommended ROS version. 
+ It would be best practice to follow the latest steps that are given in the ROS wiki as the security key can get updated. When using the steps given in ROS wiki make sure to install the **Desktop-Full Install** option.
 
 ```shell
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -11,6 +14,7 @@ sudo apt-get update
 
 sudo apt-get install ros-kinetic-desktop-full
 ```
+It is to be noted that carrying out **Desktop-Full Install** also installs the default Gazebo version 7.0.0 which comes along with ROS Kinetic. No need to separately install Gazebo.
 
 ```shell
 echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc

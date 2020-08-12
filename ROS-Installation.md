@@ -27,6 +27,7 @@ sudo apt install python-rosdep python-rosinstall python-rosinstall-generator pyt
 sudo apt install python-rosdep
 
 sudo rosdep init
+
 rosdep update
 ```
 
@@ -38,7 +39,6 @@ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -sc` main"
 wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 
 sudo apt-get update
-
 
 sudo apt-get install python-catkin-tools
 ```

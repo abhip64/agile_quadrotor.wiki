@@ -29,21 +29,21 @@ maneuver_name::maneuver_name(const ros::NodeHandle& nh): nh_(nh)
 }
 ```
 The constructor has the task of reading essential variables from the parameter server.
-
+***
 ```cpp
 int maneuver_name::maneuver_init()
 {
 }
 ```
 The maneuver_init() function performs the necessary tasks to initialize the trajectory generation for the specific maneuver. The output of this function should be the the total time for which the maneuver is performed. 
-
+***
 ```cpp
 void maneuver_name::trajectory_generator(double time)
 {
 }
 ```
 The trajectory_generator() function is used to generate and store the desired trajectory position, velocity, acceleration, angular velocity and yaw reference  to faithfully follow the trajectory. The input to the function is the time after the starting of the trajectory generation service. 
-
+***
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_pos()
 {
@@ -51,6 +51,7 @@ Eigen::Vector3d maneuver_name::get_target_pos()
 }
 ```
 The get_target_pos() function returns the latest value of the desired position.
+***
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_vel()
 {
@@ -58,6 +59,7 @@ Eigen::Vector3d maneuver_name::get_target_vel()
 }
 ```
 The get_target_vel() function returns the latest value of the desired velocity.
+***
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_acc()
 {
@@ -65,6 +67,7 @@ Eigen::Vector3d maneuver_name::get_target_acc()
 }
 ```
 The get_target_acc() function returns the latest value of the desired acceleration.
+***
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_angvel()
 {
@@ -72,6 +75,7 @@ Eigen::Vector3d maneuver_name::get_target_angvel()
 }
 ```
 The get_target_angvel() function returns the latest value of the desired angular velocity.
+***
 ```cpp
 double maneuver_name::get_target_yaw()
 {

@@ -22,7 +22,7 @@ The [trajectoryPublisher.cpp](https://github.com/abhip64/Agile-Quadrotor/blob/ma
   }
 ```
 ***
-All of the files that implement maneuvers have a specific structure. Even when new maneuvers are added these functions should be included as they are responsible for the communication between trajectoryPublisher.cpp and files which implement the maneuvers. The functions are defined for a general maneuver with the class name as maneuver_name. maneuver_name should also publicly inherit from trajectory_class.h.
+All of the files that implement maneuvers have a specific structure. When new maneuvers are added this basic structure should be followed as it is needed for the communication between [trajectoryPublisher.cpp](https://github.com/abhip64/Agile-Quadrotor/blob/master/maneuvers/src/trajectoryPublisher.cpp) and files which implement the maneuvers. Some of the important functions that are common across all the maneuvers will be discused here. Here the functions will be defined for a general maneuver with the class name as maneuver_name. As mentioned in the above section, maneuver_name should also publicly inherit from [trajectory_class.h](https://github.com/abhip64/Agile-Quadrotor/blob/master/maneuvers/include/trajectory_class.h).
 ```cpp
 maneuver_name::maneuver_name(const ros::NodeHandle& nh): nh_(nh)
 {
@@ -57,25 +57,25 @@ Eigen::Vector3d maneuver_name::get_target_vel()
   return target_velocity;
 }
 ```
-The get_target_vel() function returns the latest value of the desired position.
+The get_target_vel() function returns the latest value of the desired velocity.
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_acc()
 {
   return target_acceleration;
 }
 ```
-The get_target_acc() function returns the latest value of the desired position.
+The get_target_acc() function returns the latest value of the desired acceleration.
 ```cpp
 Eigen::Vector3d maneuver_name::get_target_angvel()
 {
   return target_angvel;
 }
 ```
-The get_target_angvel() function returns the latest value of the desired position.
+The get_target_angvel() function returns the latest value of the desired angular velocity.
 ```cpp
 double maneuver_name::get_target_yaw()
 {
   return target_yaw;
 }
 ```
-The get_target_yaw() function returns the latest value of the desired position.
+The get_target_yaw() function returns the latest value of the desired yaw.

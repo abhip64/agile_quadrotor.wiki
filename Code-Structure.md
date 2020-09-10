@@ -22,7 +22,7 @@ The [trajectoryPublisher.cpp](https://github.com/abhip64/Agile-Quadrotor/blob/ma
   }
 ```
 ***
-
+All of the files that implement maneuvers have a specific structure. Even when new maneuvers are added these functions should be included as they are responsible for the communication between trajectoryPublisher.cpp and files which implement the maneuvers. The functions are defined for a general maneuver with the class name as maneuver_name. maneuver_name should also publicly inherit from trajectory_class.h.
 ```cpp
 maneuver_name::maneuver_name(const ros::NodeHandle& nh): nh_(nh)
 {
@@ -43,3 +43,39 @@ void maneuver_name::trajectory_generator(double time)
 }
 ```
 The trajectory_generator() function is used to generate and store the desired trajectory position, velocity, acceleration, angular velocity and yaw reference  to faithfully follow the trajectory. The input to the function is the time after the starting of the trajectory generation service. 
+
+```cpp
+Eigen::Vector3d maneuver_name::get_target_pos()
+{
+  return target_position;
+}
+```
+The get_target_pos() function returns the latest value of the desired position.
+```cpp
+Eigen::Vector3d maneuver_name::get_target_vel()
+{
+  return target_velocity;
+}
+```
+The get_target_vel() function returns the latest value of the desired position.
+```cpp
+Eigen::Vector3d maneuver_name::get_target_acc()
+{
+  return target_acceleration;
+}
+```
+The get_target_acc() function returns the latest value of the desired position.
+```cpp
+Eigen::Vector3d maneuver_name::get_target_angvel()
+{
+  return target_angvel;
+}
+```
+The get_target_angvel() function returns the latest value of the desired position.
+```cpp
+double maneuver_name::get_target_yaw()
+{
+  return target_yaw;
+}
+```
+The get_target_yaw() function returns the latest value of the desired position.

@@ -1,7 +1,8 @@
 Circular trajectory would be the most straightforward maneuver that can be executed, but it does have the capability to take the quadrotor to extreme operating flight regimes. A quadrotor executing a circular maneuver requiring high centripetal forces needs significant amount of roll and pitch angles to generate those forces. Not only the physical magnitude of these angles but also the rate at which these angles change can be significant. As such executing fast and tight circular maneuvers may not have any practical applications but it can serve as an important test for the agility and maneuverability of a quadrotor. 
-
+## Trajectory Parameters
+The parameter file for the circular trajectory is given in 
 ## Trajectory Generation
-
+The code snippet for circular trajectory generation is in the given [link](https://github.com/abhip64/Agile-Quadrotor/blob/0339b993d59925aa67d84c90f0dd4de97cd635e8/maneuvers/src/circle_maneuver.cpp#L47). The method for trajectory generation is quite straightforward. The function takes the time from the start of the trajectory generation service as its input and uses the parametric equation, radius and angular velocity of the circle to determine the target position. The target velocity, acceleration and jerk along the trajectory is determined by differentiating the parametric equation appropriately. 
 ```cpp
 void circle_traverse::trajectory_generator(double time)
 {

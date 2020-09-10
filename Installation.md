@@ -5,6 +5,6 @@ In this section we will be discussing the steps involved for installing the requ
 * Gazebo 7.0.0
 * PX4 SITL 
 
-Follow the instructions in the given order. You can skip them if they are installed and properly working.
+Follow the instructions in the given order. You can skip them if they are pre-installed and properly working.
 
 

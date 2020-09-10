@@ -1,6 +1,23 @@
-The code is built in a modularized manner making it possible to add new maneuvers to the existing setup without altering the main body of code. 
+The code is built in a modularized manner making it possible to add new maneuvers to the existing setup without altering the main body of code. The basic idea of the code structure is shown in the figure given below.
 ![test](https://github.com/abhip64/Agile-Quadrotor/blob/master/Untitled%20Diagram.png)
 
+The trajectory_publisher.cpp file acts as the hub file which takes the trajectory data from the specific maneuver and publishes it. This file needs minimal changes when a new maneuver is added. The maneuvers which are shown in the above figure are given in circle_maneuver.cpp, slit_maneuver.cpp and flip_maneuver.cpp. These publicly inherit from trajectory_class.h file. Depending on the parameter specified in maneuver_param.yaml file the specific maneuver class is allocated memory in trajectory_publisher.cpp file as shown in the below code snippet. The below code shows the memory allocation for the circle_traverse class defined in circle_maneuver.h. 
+```cpp
+  switch (maneuver_type_select)
+  {
+    case 0:
+    {
+      maneuver_select = std::make_shared<circle_traverse>(nh_);
+      break;
+    }
+
+    default:
+    { 
+      ROS_ERROR("INVALID MANEUVER SELECTED FOR EXECUTION");
+      break;
+    }
+  }
+```
 ***
 
 ```cpp

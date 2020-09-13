@@ -11,7 +11,7 @@ Quadrotor is a fourth order system i.e. the control inputs depend on the fourth 
 
 As mentioned before, [mav_trajectory_generation](https://github.com/ethz-asl/mav_trajectory_generation) package has been used for generating snap continuous trajectories for slit traversal. More details on the usage of the package have been provided in their github repo.  
 
-In the current setup of the problem, the slit to be traversed is placed at a specific point in space. The accurate position and orientation of the slit are available. The objective is to generate a trajectory that takes the quadrotor through the slit. For this, a snap continous trajectory with three waypoints is generated. The declaration of the waypoint is shown [below](https://github.com/abhip64/Agile-Quadrotor/blob/366af2343886398a6c2ec207c19e1d30de63c5a7/maneuvers/src/slit_maneuver.cpp#L53).
+In the current setup of the problem, the slit to be traversed is placed at a specific point in space. The accurate position and orientation of the slit are available. The objective is to generate a trajectory that takes the quadrotor through the slit. For this, a snap continous trajectory with three waypoints is generated. The declaration of the waypoints are shown in the code snippet given [below](https://github.com/abhip64/Agile-Quadrotor/blob/366af2343886398a6c2ec207c19e1d30de63c5a7/maneuvers/src/slit_maneuver.cpp#L53).
 
 ```cpp
 double slit_traverse::maneuver_init()

@@ -2,6 +2,8 @@ The main objective of the slit traversal maneuver is to generate trajectories th
 The slit traversal maneuver has been actively tackled in literature. Inspiration for this project has come after watching the works of .
 From going through the works available in literature it is understood that the major challenge in slit traversal is in the generation of a smooth, time-optimal trajectory that takes the quadrotor through the slit without colliding with it. Here I have made use of [mav_trajectory_generation](https://github.com/ethz-asl/mav_trajectory_generation) package from Autonomous Systems Lab, ETH Zurich to generate suitable trajectories. The package simplifies the task of trajectory generation. 
 
+***
+
 ## Trajectory Generation
 
 Quadrotor is a fourth order system i.e. the control inputs depend on the fourth order of position. So in order to ensure that the control inputs are smooth, the generated trajectory has to be smooth upto the 4th derivative of position(snap). In order to generate a snap minimum trajectory using a polynomial, the polynomial should be of 7th order. Those who want a detailed explanation on this can refer to the following videos : 
@@ -14,8 +16,6 @@ As mentioned before, [mav_trajectory_generation](https://github.com/ethz-asl/mav
 In the current setup of the problem, the slit to be traversed is placed at a specific point in space. The accurate position and orientation of the slit are available. The objective is to generate a trajectory that takes the quadrotor through the slit. For this, a snap continous trajectory with three waypoints is generated. The declaration of the waypoints are shown in the code snippet given [below](https://github.com/abhip64/Agile-Quadrotor/blob/366af2343886398a6c2ec207c19e1d30de63c5a7/maneuvers/src/slit_maneuver.cpp#L53).
 
 ```cpp
-double slit_traverse::maneuver_init()
-{
   //The trajectory to pass through the slit involves the definition of three waypoints. The first waypoint
   //is the position at which the quadrotor is present immediately after takeoff. The second is the center
   //of the slit. THe third waypoint is a convienently choosen point to bring the quadrotor to rest. Trajectory
@@ -34,11 +34,16 @@ double slit_traverse::maneuver_init()
   start.makeStartOrEnd(init_pos, derivative_to_optimize);
   start.addConstraint(mav_trajectory_generation::derivative_order::VELOCITY, init_vel);
   vertices.push_back(start);
+```
+ The first waypoint(start vertex) is the position of the quadrotor immediately after takeoff. At this point the velocity of the quadrotor is zero.
 
+***
+
+```cpp
   //The second waypoint passes through the center of the slit. But in order to pass through the gap the quadrotor
   //must make its bady plane perpendicular to the slit plane. To achieve this the acceleration direction at 
   //the second waypoint is suitably defined. The desired acceleration at this point is rotated to make it 
-  //parallel to the slit plane.
+  //perpendicular to the midplane of the slit perpendicular to it.
   Eigen::Matrix3d R;
 
   R << 1, 0                   , 0                ,
@@ -50,7 +55,12 @@ double slit_traverse::maneuver_init()
   middle.addConstraint(mav_trajectory_generation::derivative_order::POSITION, slit_pos);
   middle.addConstraint(mav_trajectory_generation::derivative_order::ACCELERATION, slit_acc);
   vertices.push_back(middle);
+```
+ The second waypoint(middle vertex) corresponds to the mid-point of the slit. For the quadrotor to pass through the slit the plane of the quadrotor should be perpendicular to the plane of the slit. To ensure this the acceleration vector at the point of slit traversal has to be oriented perpendicular to the plane passing through the midpoint of the slit and perpendicular to it. 
 
+***
+
+```cpp
   //The last waypoint has been determined using trial and error to obtain the best performance for
   //slit traversal. The objectove is to bring the quadrotor to rest in a smooth manner.
   Eigen::Vector3d final_vel(0.0,0.0,0.0);
@@ -59,9 +69,5 @@ double slit_traverse::maneuver_init()
   end.makeStartOrEnd(final_pos, derivative_to_optimize); 
   end.addConstraint(mav_trajectory_generation::derivative_order::VELOCITY, final_vel);
   vertices.push_back(end);
-
-  return eth_trajectory_init(vertices);
-}
 ```
-
- The first waypoint(start vertex) is the position of the quadrotor immediately after takeoff. At this point the velocity of the quadrotor is zero. The second waypoint(middle vertex) corresponds to the mid-point of the slit. For the quadrotor to pass through the slit the plane of the quadrotor should be perpendicular to the plane of the slit. To ensure this the acceleration vector at the point of slit traversal has to be oriented perpendicular to the plane passing through the midpoint of the slit and perpendicular to it. The third waypoint(end vertex) is selected for bringing the quadrotor to a stop smoothly. This waypoint has been obtained through trial and error to ensure best performance. 
+The third waypoint(end vertex) is selected for bringing the quadrotor to a stop smoothly. This waypoint has been obtained through trial and error to ensure best performance. 

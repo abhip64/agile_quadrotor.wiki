@@ -1,1 +1,1 @@
-Have to update
+PX4 Software in the Loop Simulation Environment implemented in Gazebo is a great tool for implementing and testing out various new control/trajectory generation algorithms without the fear of damaging any hardware. There are several great online tutorials availbale explaining the installation of the PX4 SITL in Ubuntu. Some of the tutorials that I followed are https://darienmt.com/autonomous-flight/2018/11/18/installing-px4-sitl-gazebo.html, https://dev.px4.io/v1.9.0/en/setup/dev_env_linux.html, https://github.com/PX4/sitl_gazebo etc.

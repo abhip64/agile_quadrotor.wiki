@@ -3,7 +3,15 @@ The slit traversal maneuver has been actively tackled in literature. Inspiration
 From going through the works available in literature it is understood that the major challenge in slit traversal is in the generation of a smooth, time-optimal trajectory that takes the quadrotor through the slit without colliding with it. Here I have made use of [mav_trajectory_generation](https://github.com/ethz-asl/mav_trajectory_generation) package from Autonomous Systems Lab, ETH Zurich to generate suitable trajectories. The package simplifies the task of trajectory generation. 
 
 ***
+## Trajectory Parameters
+The trajectory parameters for slit traversal is given the configuration file in the given [link](https://github.com/abhip64/Agile-Quadrotor/blob/master/maneuvers/config/maneuver_param.yaml). The parameters pertaining to slit traversal maneuver are:
+* slit_roll - Roll angle of the slit fixed at a specific point in space
+* slit_pitch - Pitch angle of the slit fixed at a specific point in space
+* slit_pos_x - X coordinate of the position of the slit with respect to the ground frame
+* slit_pos_y - Y coordinate of the position of the slit with respect to the ground frame
+* slit_pos_z - Z coordinate of the position of the slit with respect to the ground frame
 
+***
 ## Trajectory Generation
 
 Quadrotor is a fourth order system i.e. the control inputs depend on the fourth order of position. So in order to ensure that the control inputs are smooth, the generated trajectory has to be smooth upto the 4th derivative of position(snap). In order to generate a snap minimum trajectory using a polynomial, the polynomial should be of 7th order. Those who want a detailed explanation on this can refer to the following videos : 

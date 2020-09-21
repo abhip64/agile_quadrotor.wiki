@@ -50,10 +50,10 @@ Computer vision systems coupled with IMU odometry is the most ideal for localiza
 rescue mission it is not feasible to have an external reference like an infrared emitter, external set of camera etc for providing an absolute reference. All the required
 localization systems have to be placed onboard. Moreover, commercially available external localization systems are very costly and will not be within the budget of my project.
 Based on the requirements **Intel Realsense T265** was chosen. The features of the obtained camera were:
-* T265 uses inputs from dual fisheye cameras (OV9282), and an IMU
+* **T265** uses inputs from dual fisheye cameras (OV9282), and an IMU
 (BMI055) along with processing capabilities from the Movidius MA215x ASIC in order to provide the host system 6DoF poses
 * Availability of onboard processing. Thus does not make use of processing power of onboard computer
-* The camera has a very high field of view of 173◦, making it highly effective in
+* The camera has a very high field of view of 173deg, making it highly effective in
 tracking features without losing track of them.
 * It has a global shutter making it suitable for applications involving quick robot
 motion.

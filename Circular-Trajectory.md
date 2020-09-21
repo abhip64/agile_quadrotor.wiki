@@ -1,6 +1,6 @@
 Circular trajectory would be the most straightforward maneuver that can be executed, but it does have the capability to take the quadrotor to extreme operating flight regimes. A quadrotor executing a circular maneuver requiring high centripetal forces needs significant amount of roll and pitch angles to generate those forces. Not only the physical magnitude of these angles but also the rate at which these angles change can be significant. As such executing fast and tight circular maneuvers may not have any practical applications but it can serve as an important test for the agility and maneuverability of a quadrotor. 
 ## Trajectory Parameters
-The parameter file for the circular trajectory is given in [link](https://github.com/abhip64/Agile-Quadrotor/blob/0339b993d59925aa67d84c90f0dd4de97cd635e8/maneuvers/config/maneuver_select.cpp). The major parameters pertaining to circular motion are:
+The parameter file for the circular trajectory is given in [link](https://github.com/abhip64/Agile-Quadrotor/blob/master/maneuvers/config/maneuver_param.yaml). The major parameters pertaining to circular motion are:
 * circle_radius - Radius of the Circular trajectory
 * circle_angvel - Angular velocity along the trajectory
 * circle_rev    - Number of revolutions of the circle to be executed

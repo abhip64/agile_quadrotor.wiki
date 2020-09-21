@@ -7,3 +7,4 @@
 * #### [Circular Trajectory](https://github.com/abhip64/Agile-Quadrotor/wiki/Circular-Trajectory)
 * #### [Slit Traversal Maneuver](https://github.com/abhip64/Agile-Quadrotor/wiki/Slit-Traversal-Maneuver)
 * #### [Unmanned Ground Vehicle (UGV) Tracking and Following](https://github.com/abhip64/Agile-Quadrotor/wiki/Unmanned-Ground-Vehicle-(UGV)-Tracking-and-Following)
+### [Non Linear Controller](https://github.com/abhip64/Agile-Quadrotor/wiki/Non-Linear-Controller)

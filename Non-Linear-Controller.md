@@ -1,4 +1,5 @@
 This project was started with the objective of implementing and testing a non-linear controller on a real quadrotor. PX4 was selected as the base firmware on which I had to develop the controller. This was mainly due to two reasons:
 * PX4 provides a simulation environment in Gazebo where I could test out all my algorithms before implementing it on the real hardware.
 * Rather than trying to modify the controller provided with PX4, it was possible to develop the controller outside of PX4 firmware and then communicate the control inputs to PX4 through MAVROS.  
+The non-linear controller that I have implemented for the project is the Geometric Non-Linear controller. Specifics on the control law will be given in the following sections.
 I will try to given an overview of the code structure of the implemented controller so that new and more novel controllers can be added to the project. 

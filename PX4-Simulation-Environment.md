@@ -51,8 +51,8 @@ git checkout v1.9.0
 make px4_sitl_default gazebo
 ```
 If the compilation happens without any error then the installation is successful. Otherwise determine the packages which are mentioned as missing and install them and try again.  
-In order to get PX4 working along with ROS add the following lines to your bashrc file.
-
+In order to get PX4 working along with ROS add the following lines to your bashrc file. Do ensure that the paths match to the location where 
+you have installed PX4.
 ```shell
 source ~/src/Firmware/Tools/setup_gazebo.bash ~/src/Firmware ~/src/Firmware/px4_sitl_default
 export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:~/src/Firmware

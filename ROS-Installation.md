@@ -42,3 +42,17 @@ sudo apt-get update
 
 sudo apt-get install python-catkin-tools
 ```
+
+For setting up the catkin work environment
+
+```shell
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws
+catkin build
+```
+
+If catkin build successfully completes then catkin environment has been built. After that add the below line to your bashrc file.
+
+```shell
+source ~/catkin_ws/devel/setup.bash
+```

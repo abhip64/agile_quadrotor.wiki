@@ -1,0 +1,1 @@
+In order to execute the agile maneuvers designed in software, a high performance quadrotor named FANG was developed using off the shelf components. The details of the hardware specifications will be discussed in subsequent sections.
